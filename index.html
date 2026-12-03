@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="个人资料站：分类、搜索、预览、下载我的文件与资料。" />
+    <title>我的资料站</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d50'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white'%3E%E2%8C%98%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到资料列表</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <h1>我的资料站</h1>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅色主题" title="切换主题">切深色</button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="toolbar" aria-label="筛选与搜索">
+        <div class="search-row">
+          <label class="search" for="search">
+            <input
+              id="search"
+              type="search"
+              placeholder="搜索标题、描述、标签…"
+              autocomplete="off"
+              aria-label="搜索资料"
+            />
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">排序方式</span>
+            <select id="sort" aria-label="排序方式">
+              <option value="date-desc">最新在前</option>
+              <option value="date-asc">最早在前</option>
+              <option value="title-asc">标题 A→Z</option>
+              <option value="title-desc">标题 Z→A</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">分类</span>
+            <div id="categoryFilters" class="chips" role="group" aria-label="按分类筛选"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">标签</span>
+            <div id="tagFilters" class="chips" role="group" aria-label="按标签筛选"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-head" aria-live="polite">
+        <p id="resultCount" class="result-count"></p>
+        <button id="clearFilters" class="link-btn" type="button" hidden>清除筛选</button>
+      </section>
+
+      <section id="grid" class="grid" aria-label="资料列表"></section>
+
+      <section id="empty" class="empty" hidden>
+        <p>没有找到匹配的资料。</p>
+        <button class="link-btn" type="button" data-clear>清除筛选试试</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>共 <strong id="footerCount">0</strong> 份资料</span>
+      </div>
+    </footer>
+
+    <!-- 预览弹窗：PDF / 图片 在此内嵌，其它类型给出下载入口 -->
+    <div id="preview" class="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <div class="modal-head">
+          <h2 id="previewTitle">预览</h2>
+          <button class="icon-btn" type="button" data-close aria-label="关闭预览">✕</button>
+        </div>
+        <div id="previewBody" class="modal-body"></div>
+        <div class="modal-foot">
+          <a id="previewDownload" class="btn" href="#" download>下载文件</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="data/resources.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
