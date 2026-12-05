@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="个人资料站：分类、搜索、预览、下载我的文件与资料。" />
+    <title>我的资料站</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d50'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white'%3E%E2%8C%98%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到资料列表</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <h1 id="siteTitle">我的资料站</h1>
+          <p id="siteSignature" class="signature"></p>
+        </div>
+        <div class="header-actions">
+          <button id="settingsOpen" class="icon-btn" type="button" aria-label="打开站点设置">站点设置</button>
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅色主题" title="切换主题">切深色</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="toolbar" aria-label="筛选与搜索">
+        <div class="search-row">
+          <label class="search" for="search">
+            <input
+              id="search"
+              type="search"
+              placeholder="搜索标题、描述、标签…"
+              autocomplete="off"
+              aria-label="搜索资料"
+            />
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">排序方式</span>
+            <select id="sort" aria-label="排序方式">
+              <option value="date-desc">最新在前</option>
+              <option value="date-asc">最早在前</option>
+              <option value="title-asc">标题 A→Z</option>
+              <option value="title-desc">标题 Z→A</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">分类</span>
+            <div id="categoryFilters" class="chips" role="group" aria-label="按分类筛选"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">标签</span>
+            <div id="tagFilters" class="chips" role="group" aria-label="按标签筛选"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="capacity" class="capacity" aria-label="容量统计">
+        <div class="capacity-head">
+          <h2>容量概览</h2>
+          <span id="capacityTotal" class="capacity-total"></span>
+        </div>
+        <div id="capacityBars" class="capacity-bars"></div>
+        <p id="capacityNote" class="capacity-note" hidden></p>
+      </section>
+
+      <section class="results-head" aria-live="polite">
+        <p id="resultCount" class="result-count"></p>
+        <button id="clearFilters" class="link-btn" type="button" hidden>清除筛选</button>
+      </section>
+
+      <section id="grid" class="grid" aria-label="资料列表"></section>
+
+      <section id="empty" class="empty" hidden>
+        <p>没有找到匹配的资料。</p>
+        <button class="link-btn" type="button" data-clear>清除筛选试试</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>共 <strong id="footerCount">0</strong> 份资料</span>
+      </div>
+    </footer>
+
+    <!-- 预览弹窗：PDF / 图片 在此内嵌，其它类型给出下载入口 -->
+    <div id="preview" class="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <div class="modal-head">
+          <h2 id="previewTitle">预览</h2>
+          <button class="icon-btn" type="button" data-close aria-label="关闭预览">✕</button>
+        </div>
+        <div id="previewBody" class="modal-body"></div>
+        <div class="modal-foot">
+          <a id="previewDownload" class="btn" href="#" download>下载文件</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div id="settings" class="modal" hidden>
+      <div class="modal-backdrop" data-close-settings></div>
+      <div class="modal-dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-head">
+          <h2 id="settingsTitle">站点设置</h2>
+          <button class="icon-btn" type="button" data-close-settings aria-label="关闭设置">✕</button>
+        </div>
+        <div class="modal-body settings-body">
+          <p class="settings-hint">这里改的内容只保存在你自己浏览器里，不影响其他访客。</p>
+
+          <div class="field">
+            <label for="settingTitle">网站标题</label>
+            <input id="settingTitle" type="text" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="settingSignature">签名</label>
+            <input id="settingSignature" type="text" maxlength="200" />
+          </div>
+
+          <div class="field">
+            <span class="field-label">壁纸</span>
+            <div id="wallpaperChoices" class="wallpaper-choices" role="group" aria-label="选择壁纸"></div>
+            <div class="upload-row">
+              <label class="mini-btn file-btn" for="wallpaperFile">上传图片</label>
+              <input id="wallpaperFile" type="file" accept="image/*" hidden />
+              <button id="wallpaperClear" class="link-btn" type="button" hidden>移除上传的壁纸</button>
+            </div>
+            <p id="settingsMsg" class="settings-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <div class="backup-row">
+              <button id="exportSettings" class="mini-btn" type="button">导出设置</button>
+              <label class="mini-btn file-btn" for="importSettings">导入设置</label>
+              <input id="importSettings" type="file" accept="application/json,.json" hidden />
+              <button id="resetSettings" class="link-btn" type="button">恢复默认</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button id="settingsClose" class="btn" type="button">完成</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="data/resources.js"></script>
+    <script src="settings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
